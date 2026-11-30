@@ -41,7 +41,7 @@ jobs:
           while p=$(command -v fuse-overlayfs 2>/dev/null); do sudo rm -f "$p"; done
 
       - name: Verify base image signature
-        uses: samhclark/cosign-exec-action@fd4c037a25705e60a8ba5cf337e48e2088479dd8 # v1.1.1
+        uses: samhclark/cosign-exec-action@cb0e97150b1115f2023e0752145fe7ad54f147be # v1.1.2
         with:
           args: >-
             verify --key .github/keys/fedora-ostree-desktops.pub
@@ -74,7 +74,7 @@ jobs:
           while p=$(command -v fuse-overlayfs 2>/dev/null); do sudo rm -f "$p"; done
 
       - name: Verify base image signature
-        uses: samhclark/cosign-exec-action@fd4c037a25705e60a8ba5cf337e48e2088479dd8 # v1.1.1
+        uses: samhclark/cosign-exec-action@cb0e97150b1115f2023e0752145fe7ad54f147be # v1.1.2
         with:
           args: >-
             verify --key .github/keys/fedora-ostree-desktops.pub
@@ -115,7 +115,7 @@ jobs:
           create-storage-record: false
 
       - name: Sign the published OCI image
-        uses: samhclark/cosign-exec-action@fd4c037a25705e60a8ba5cf337e48e2088479dd8 # v1.1.1
+        uses: samhclark/cosign-exec-action@cb0e97150b1115f2023e0752145fe7ad54f147be # v1.1.2
         env:
           COSIGN_PASSWORD: ${{ secrets.cosign_password }}
           COSIGN_PRIVATE_KEY: ${{ secrets.cosign_private_key }}
@@ -127,7 +127,7 @@ jobs:
           each: ${{ inputs.tags }}
 
       - name: Verify the published OCI image signature
-        uses: samhclark/cosign-exec-action@fd4c037a25705e60a8ba5cf337e48e2088479dd8 # v1.1.1
+        uses: samhclark/cosign-exec-action@cb0e97150b1115f2023e0752145fe7ad54f147be # v1.1.2
         with:
           registry-token: ${{ secrets.GITHUB_TOKEN }}
           args: >-
