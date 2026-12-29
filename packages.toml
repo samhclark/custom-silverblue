@@ -27,6 +27,9 @@ install = [
   "gcc",
   "gcc-c++",
 
+  # GNOME Keyring git-credential-helper
+  "git-credential-libsecret",
+
   # Lets me put the titlebar buttons on the left
   "gnome-tweaks",
 
