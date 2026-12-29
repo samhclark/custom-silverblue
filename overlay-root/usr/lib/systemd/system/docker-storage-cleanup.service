@@ -1,0 +1,9 @@
+[Unit]
+Description=Prune old build cache and dangling images from local Docker
+ConditionPathIsSocket=/run/docker.sock
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/systemctl --quiet is-active docker.service
+ExecStart=/usr/bin/docker --host unix:///run/docker.sock buildx prune --builder default --force --filter until=168h
+ExecStart=/usr/bin/docker --host unix:///run/docker.sock image prune --force --filter until=168h

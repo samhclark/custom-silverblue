@@ -1,0 +1,6 @@
+[Unit]
+Description=Prune old dangling images from rootless Podman
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/podman --remote=false image prune --force --filter until=168h
